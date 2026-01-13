@@ -6,6 +6,9 @@ const authRoutes = require('./routes/auth');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// AGGIUNGI QUESTA RIGA: Serve i file statici (css, immagini, manifest)
+app.use(express.static('public'));
+
 // Configurazione Template Engine (EJS)
 app.set('view engine', 'ejs');
 
