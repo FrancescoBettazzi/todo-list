@@ -130,12 +130,12 @@ router.post('/admin/users/update-pass', requireAdmin, async (req, res) => {
 });
 
 // ROTTA TEMPORANEA SETUP (Da cancellare dopo l'uso)
-/*router.get('/setup-admin', async (req, res) => {
+router.get('/setup-admin', async (req, res) => {
     const hashedPassword = await bcrypt.hash('admin', 10);
     try {
         await db.query("INSERT INTO users (username, password) VALUES ('admin', $1)", [hashedPassword]);
         res.send("Utente admin creato! Ora vai su /login");
     } catch (e) { res.send("Errore: " + e.message); }
-});*/
+});
 
 module.exports = router;
