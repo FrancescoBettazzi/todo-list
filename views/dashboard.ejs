@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+</head>
+<body>
+    <h1>Benvenuto nella tua Dashboard, <%= user %>!</h1>
+    <p>Accesso effettuato correttamente.</p>
+    <hr>
+    <a href="/logout">Disconnetti</a>
+    <% if (locals.isAdmin) { %>
+        <hr>
+        <div style="background-color: #e2e3e5; padding: 10px; margin: 10px 0; border-radius: 5px;">
+            <strong>Area Admin:</strong> 
+            <a href="/admin/users">Gestisci Utenti</a>
+        </div>
+    <% } %>
+
+</body>
+</html>

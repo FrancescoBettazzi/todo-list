@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestione Utenti</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; max-width: 800px; margin: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .box { border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; background: #fafafa; }
+        .btn-danger { background-color: #dc3545; color: white; border: none; padding: 5px 10px; cursor: pointer; }
+        .btn-success { background-color: #28a745; color: white; border: none; padding: 5px 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Pannello Amministrazione Utenti</h1>
+    <a href="/dashboard">← Torna alla Dashboard</a>
+
+    <div class="box">
+        <h3>Aggiungi Nuovo Utente</h3>
+        <form action="/admin/users/add" method="POST">
+            <input type="text" name="newUsername" placeholder="Username" required>
+            <input type="text" name="newPassword" placeholder="Password" required>
+            <button type="submit" class="btn-success">Crea Utente</button>
+        </form>
+    </div>
+
+    <h3>Utenti Esistenti</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Reimposta Password</th>
+                <th>Azioni</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% users.forEach(function(u) { %>
+            <tr>
+                <td><%= u.id %></td>
+                <td><%= u.username %></td>
+                <td>
+                    <form action="/admin/users/update-pass" method="POST" style="display:flex; gap:5px;">
+                        <input type="hidden" name="userId" value="<%= u.id %>">
+                        <input type="text" name="newPassword" placeholder="Nuova pass" required style="width: 100px;">
+                        <button type="submit">Aggiorna</button>
+                    </form>
+                </td>
+                <td>
+                    <% if (u.username !== 'admin') { %>
+                    <form action="/admin/users/delete/<%= u.id %>" method="POST" onsubmit="return confirm('Sicuro?');">
+                        <button type="submit" class="btn-danger">Elimina</button>
+                    </form>
+                    <% } else { %>
+                        <small><i>(Admin)</i></small>
+                    <% } %>
+                </td>
+            </tr>
+            <% }); %>
+        </tbody>
+    </table>
+</body>
+</html>
